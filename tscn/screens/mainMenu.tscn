@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://csuv8kmb32fyn"]
+
+[ext_resource type="Script" uid="uid://g6kkx0vat80y" path="res://scripts/userInterface/mainMenu.gd" id="1_m7mt1"]
+[ext_resource type="FontFile" uid="uid://dedmwolx56dq" path="res://assets/placeholder/dawnlike/GUI/SDS_8x8.ttf" id="2_h8fuj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5xaqi"]
+font = ExtResource("2_h8fuj")
+font_size = 64
+
+[node name="mainMenu" type="Control" unique_id=837842322]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m7mt1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2143420747]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.20392033, 0.20392033, 0.20392033, 1)
+
+[node name="Label" type="Label" parent="." unique_id=385480487]
+custom_maximum_size = Vector2(426, -1)
+layout_mode = 0
+offset_left = -213.0
+offset_top = -225.0
+offset_right = 213.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Dungeons per Second"
+label_settings = SubResource("LabelSettings_5xaqi")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=143900222]
+layout_mode = 0
+offset_left = -302.5
+offset_top = 37.0
+offset_right = 302.5
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="start" type="Button" parent="VBoxContainer" unique_id=1164508455]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_h8fuj")
+theme_override_font_sizes/font_size = 32
+text = "Start"
+
+[node name="credits" type="Button" parent="VBoxContainer" unique_id=1032213322]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_h8fuj")
+theme_override_font_sizes/font_size = 32
+text = "Credits"
+
+[node name="exit" type="Button" parent="VBoxContainer" unique_id=527747664]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_h8fuj")
+theme_override_font_sizes/font_size = 32
+text = "Exit
+"
+
+[node name="Panel" type="Panel" parent="." unique_id=1709319417]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="VBoxContainer/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/exit" to="." method="_on_exit_pressed"]

@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://iw1gx1wdh0qr"]
+
+[ext_resource type="Script" uid="uid://d0kjeo0upsfia" path="res://scripts/entities/enemies/bossBody.gd" id="1_cypj5"]
+[ext_resource type="Texture2D" uid="uid://ucde27i8i4gy" path="res://assets/entities/enemies/slimeBoss.png" id="2_8h1ls"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5xaqi"]
+
+[sub_resource type="Animation" id="Animation_wqvif"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bossSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_xlmmk"]
+resource_name = "idle"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bossSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.40000004, 0.6, 0.8000001, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_degy2"]
+_data = {
+&"RESET": SubResource("Animation_wqvif"),
+&"idle": SubResource("Animation_xlmmk")
+}
+
+[node name="slimeBoss" type="Node2D" unique_id=1739995117]
+
+[node name="bossBody" type="CharacterBody2D" parent="." unique_id=411392342]
+script = ExtResource("1_cypj5")
+
+[node name="bossCollision" type="CollisionShape2D" parent="bossBody" unique_id=1361305134]
+shape = SubResource("CapsuleShape2D_5xaqi")
+
+[node name="bossSprite" type="Sprite2D" parent="bossBody" unique_id=1559240020]
+texture = ExtResource("2_8h1ls")
+hframes = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="bossBody" unique_id=470639618]
+libraries/ = SubResource("AnimationLibrary_degy2")
+autoplay = &"idle"
+
+[node name="markers" type="Node" parent="." unique_id=1169594095]
+
+[node name="Marker2D" type="Marker2D" parent="markers" unique_id=614861824]
+position = Vector2(0, 16)
+
+[node name="Marker2D2" type="Marker2D" parent="markers" unique_id=706541081]
+position = Vector2(0, 32)
+
+[node name="Marker2D3" type="Marker2D" parent="markers" unique_id=1665669143]
+position = Vector2(0, 48)
+
+[node name="Marker2D10" type="Marker2D" parent="markers" unique_id=2059508258]
+position = Vector2(0, -48)
+
+[node name="Marker2D11" type="Marker2D" parent="markers" unique_id=1230167164]
+position = Vector2(0, -32)
+
+[node name="Marker2D12" type="Marker2D" parent="markers" unique_id=764429600]
+position = Vector2(0, -16)
+
+[node name="Marker2D4" type="Marker2D" parent="markers" unique_id=1415956764]
+position = Vector2(16, 0)
+
+[node name="Marker2D5" type="Marker2D" parent="markers" unique_id=812701387]
+position = Vector2(32, 0)
+
+[node name="Marker2D6" type="Marker2D" parent="markers" unique_id=897327892]
+position = Vector2(48, 0)
+
+[node name="Marker2D7" type="Marker2D" parent="markers" unique_id=1046187975]
+position = Vector2(-56, 0)
+
+[node name="Marker2D8" type="Marker2D" parent="markers" unique_id=1303503897]
+position = Vector2(-40, 0)
+
+[node name="Marker2D9" type="Marker2D" parent="markers" unique_id=1815748370]
+position = Vector2(-24, 0)

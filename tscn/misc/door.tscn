@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bttjmqlqsx755"]
+
+[ext_resource type="Texture2D" uid="uid://c156v5lui551g" path="res://assets/tiles/sheet.png" id="1_ltj71"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_232yk"]
+atlas = ExtResource("1_ltj71")
+region = Rect2(192, 97, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5xaqi"]
+size = Vector2(32, 16.000004)
+
+[node name="door" type="StaticBody2D" unique_id=920732030]
+scale = Vector2(2.5, 2.5)
+collision_layer = 4
+collision_mask = 3
+
+[node name="doorSprite" type="Sprite2D" parent="." unique_id=1664732417]
+position = Vector2(0, 16)
+texture = SubResource("AtlasTexture_232yk")
+
+[node name="doorCollision" type="CollisionShape2D" parent="." unique_id=897184902]
+position = Vector2(0, 7.999998)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_5xaqi")

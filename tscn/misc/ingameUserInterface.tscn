@@ -1,12 +1,56 @@
 [gd_scene format=3 uid="uid://f7trewn5q8u7"]
 
-[ext_resource type="Texture2D" uid="uid://u0erjas0ssh" path="res://icon.svg" id="1_nfqmf"]
+[ext_resource type="Texture2D" uid="uid://bq4kp13734pgv" path="res://assets/ui_big_pieces.png" id="1_4lbuk"]
+[ext_resource type="Script" uid="uid://c311y35rb3fsg" path="res://scripts/userInterface/ingameUserInterface.gd" id="1_74dyr"]
+[ext_resource type="Texture2D" uid="uid://c5qdgjdlo6x57" path="res://assets/bar.png" id="2_4lbuk"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4lbuk"]
-size = Vector2(128, 128)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b3eor"]
+bg_color = Color(0.69803923, 0.3647059, 0.3019608, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.8627451, 0.54509807, 0.34509805, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_74dyr"]
-size = Vector2(128, 128)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_74dyr"]
+bg_color = Color(0.5019608, 0.22745098, 0.27450982, 1)
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw3kb"]
+atlas = ExtResource("1_4lbuk")
+region = Rect2(732, 228, 24, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_232yk"]
+radius = 12.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txtpo"]
+atlas = ExtResource("2_4lbuk")
+region = Rect2(0, 0, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ld3ox"]
+atlas = ExtResource("2_4lbuk")
+region = Rect2(73, 0, 56, 20)
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_74dyr"]
+button_index = 6
+
+[sub_resource type="InputEventKey" id="InputEventKey_a1l6y"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_qyku1"]
+events = [SubResource("InputEventJoypadButton_74dyr"), SubResource("InputEventKey_a1l6y")]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_232yk"]
+atlas = ExtResource("1_4lbuk")
+region = Rect2(802, 481, 44, 44)
 
 [node name="ingameUserInterface" type="Control" unique_id=1312047124]
 layout_mode = 3
@@ -15,6 +59,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_74dyr")
 
 [node name="touchControls" type="Control" parent="." unique_id=262838008]
 layout_mode = 1
@@ -32,6 +77,8 @@ anchor_bottom = 1.0
 offset_top = 360.0
 offset_right = 384.0
 grow_vertical = 2
+theme_override_styles/normal_tip = SubResource("StyleBoxFlat_b3eor")
+theme_override_styles/pressed_tip = SubResource("StyleBoxFlat_74dyr")
 joystick_size = 224.0
 tip_size = 135.0
 action_left = &"moveLeft"
@@ -41,19 +88,73 @@ action_down = &"moveDown"
 
 [node name="Control" type="Control" parent="touchControls" unique_id=1646543036]
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 692.0
 offset_top = 308.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="touchScreenAttack" type="TouchScreenButton" parent="touchControls/Control" unique_id=1091496439]
-position = Vector2(148, 212)
-texture_normal = ExtResource("1_nfqmf")
-shape = SubResource("RectangleShape2D_4lbuk")
+position = Vector2(150, 200)
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_dw3kb")
+shape = SubResource("CircleShape2D_232yk")
 action = "attack"
 
-[node name="touchScreenDodge" type="TouchScreenButton" parent="touchControls/Control" unique_id=64695984]
-position = Vector2(340, 84)
-texture_normal = ExtResource("1_nfqmf")
-shape = SubResource("RectangleShape2D_74dyr")
+[node name="touchScreenDodge" type="TouchScreenButton" parent="touchControls/Control" unique_id=1570580209]
+position = Vector2(338, 99)
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_dw3kb")
+shape = SubResource("CircleShape2D_232yk")
 action = "dodge"
+
+[node name="healthBar" type="TextureProgressBar" parent="." unique_id=1069962804]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 32.0
+offset_top = 16.0
+offset_right = 101.59999
+offset_bottom = 29.399998
+scale = Vector2(5, 5)
+value = 50.0
+texture_under = SubResource("AtlasTexture_txtpo")
+texture_progress = SubResource("AtlasTexture_ld3ox")
+texture_progress_offset = Vector2(9, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=408078141]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -132.0
+offset_top = 44.0
+offset_right = -88.0
+offset_bottom = 88.0
+grow_horizontal = 0
+scale = Vector2(2, 2)
+offset_transform_position = Vector2(-44, 44)
+offset_transform_scale = Vector2(2, 2)
+shortcut = SubResource("Shortcut_qyku1")
+texture_normal = SubResource("AtlasTexture_232yk")
+
+[node name="ColorRect" type="ColorRect" parent="TextureButton" unique_id=922264856]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 11.0
+offset_right = 18.0
+offset_bottom = 32.0
+color = Color(0.8235294, 0.49019608, 0.17254902, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="TextureButton" unique_id=573966215]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 11.0
+offset_right = 30.0
+offset_bottom = 32.0
+color = Color(0.8235294, 0.49019608, 0.17254902, 1)
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

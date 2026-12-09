@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dxjd5omv2x3p8"]
+
+[ext_resource type="Script" uid="uid://3yqwnfpastny" path="res://scripts/entities/explosion.gd" id="1_c6qng"]
+[ext_resource type="Texture2D" uid="uid://cu1dwrqudj1xa" path="res://assets/smear.png" id="2_v4xis"]
+
+[sub_resource type="Animation" id="Animation_geuna"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_tjyud"]
+resource_name = "explode"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i8t6i"]
+_data = {
+&"RESET": SubResource("Animation_geuna"),
+&"explode": SubResource("Animation_tjyud")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_232yk"]
+
+[node name="explosion" type="Node2D" unique_id=896947334]
+scale = Vector2(2.5, 2.5)
+script = ExtResource("1_c6qng")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=935972137]
+libraries/ = SubResource("AnimationLibrary_i8t6i")
+autoplay = &"explode"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=607927023]
+texture = ExtResource("2_v4xis")
+hframes = 4
+vframes = 3
+frame = 4
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1231233911]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1823585708]
+shape = SubResource("CircleShape2D_232yk")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

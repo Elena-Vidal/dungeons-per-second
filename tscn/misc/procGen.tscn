@@ -1,12 +1,9 @@
 [gd_scene format=3 uid="uid://djmau8qxixfwv"]
 
-[ext_resource type="Script" uid="uid://cmx55r4hbnivy" path="res://scripts/enviroment/worldGeneration/randomWalker.gd" id="1_d5e87"]
+[ext_resource type="Script" uid="uid://bbdsco31bpc1h" path="res://scripts/enviroment/worldGeneration/re-randomWalker.gd" id="1_6lmem"]
 
 [node name="procGen" type="Node" unique_id=688326595]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=952510505]
-anchor_mode = 0
-zoom = Vector2(0.125, 0.125)
-
 [node name="randomWalker" type="Node2D" parent="." unique_id=1097213206]
-script = ExtResource("1_d5e87")
+unique_name_in_owner = true
+script = ExtResource("1_6lmem")

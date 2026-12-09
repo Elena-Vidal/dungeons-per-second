@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c3urojjen1t87"]
+
+[ext_resource type="Script" uid="uid://pxaxp6i4f343" path="res://scripts/entities/enemySpawner.gd" id="1_kcofy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0ofu"]
+size = Vector2(320, 200)
+
+[node name="enemySpawner" type="Marker2D" unique_id=343837747]
+script = ExtResource("1_kcofy")
+
+[node name="spawnRadius" type="Area2D" parent="." unique_id=629158568]
+collision_layer = 8
+
+[node name="spawnCollision" type="CollisionShape2D" parent="spawnRadius" unique_id=1398622191]
+position = Vector2(120, 80)
+shape = SubResource("RectangleShape2D_f0ofu")
+
+[connection signal="body_entered" from="spawnRadius" to="." method="_on_spawn_radius_body_entered"]
