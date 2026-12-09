@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://ntbimy4ob2bq"]
+
+[ext_resource type="Script" uid="uid://7d8fkmry57he" path="res://scripts/userInterface/gameOver.gd" id="1_y6w01"]
+[ext_resource type="FontFile" uid="uid://dedmwolx56dq" path="res://assets/placeholder/dawnlike/GUI/SDS_8x8.ttf" id="2_0snui"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hm5ie"]
+font = ExtResource("2_0snui")
+font_size = 64
+
+[node name="gameOver" type="Control" unique_id=1378190314]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y6w01")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1948081710]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.20392157, 0.20392157, 0.20392157, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1454594888]
+custom_maximum_size = Vector2(426, -1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -213.0
+offset_top = 144.0
+offset_right = 213.0
+offset_bottom = 342.0
+grow_horizontal = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_hm5ie")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1926968769]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -304.0
+offset_top = -328.0
+offset_right = 301.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="start" type="Button" parent="VBoxContainer" unique_id=194212246]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_0snui")
+theme_override_font_sizes/font_size = 32
+text = "Restart"
+
+[node name="exit" type="Button" parent="VBoxContainer" unique_id=727857919]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_0snui")
+theme_override_font_sizes/font_size = 32
+text = "Main Menu
+"
+
+[node name="Panel" type="Panel" parent="." unique_id=67733256]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="VBoxContainer/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/exit" to="." method="_on_exit_pressed"]

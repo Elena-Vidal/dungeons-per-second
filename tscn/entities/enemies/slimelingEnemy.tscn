@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://ddr8g4f57j3l4"]
+
+[ext_resource type="Script" uid="uid://5s4qwlntold0" path="res://scripts/entities/enemies/slimeling_enemy.gd" id="1_nk1ky"]
+[ext_resource type="Texture2D" uid="uid://ccmsk751j6yio" path="res://assets/entities/enemies/slimelingEnemy.png" id="2_lsqbs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_232yk"]
+radius = 8.0
+
+[sub_resource type="Animation" id="Animation_nk1ky"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("enemySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_lsqbs"]
+resource_name = "idle"
+length = 0.8333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("enemySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cuoyq"]
+_data = {
+&"RESET": SubResource("Animation_nk1ky"),
+&"idle": SubResource("Animation_lsqbs")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5xaqi"]
+radius = 16.0
+
+[node name="enemyBody" type="CharacterBody2D" unique_id=1990518675 groups=["enemies"]]
+z_index = 1
+scale = Vector2(1.5, 1.5)
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_nk1ky")
+
+[node name="enemyCollision" type="CollisionShape2D" parent="." unique_id=1485653937]
+shape = SubResource("CircleShape2D_232yk")
+
+[node name="enemySprite" type="Sprite2D" parent="." unique_id=291767794]
+texture = ExtResource("2_lsqbs")
+hframes = 5
+
+[node name="enemyAnimation" type="AnimationPlayer" parent="." unique_id=1428667112]
+libraries/ = SubResource("AnimationLibrary_cuoyq")
+autoplay = &"idle"
+
+[node name="attackArea" type="Area2D" parent="." unique_id=149092391]
+collision_layer = 2
+
+[node name="attackAreaCollsion" type="CollisionShape2D" parent="attackArea" unique_id=963739912]
+shape = SubResource("CircleShape2D_5xaqi")
+
+[connection signal="body_entered" from="attackArea" to="." method="_on_attack_area_body_entered"]
